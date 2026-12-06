@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ha 文档 · Harness Anywhere</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="_media/docsify.min.css">
+<style>
+  :root{
+    --sta-bg:#2b1a4e; --sta-panel:#352361; --sta-line:rgba(206,189,241,.28);
+    --sta-text:#f7f3ff; --sta-muted:#ccbbef; --sta-accent:#cebdf1;
+  }
+  html,body{background:var(--sta-bg)}
+  body{font-family:-apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+  /* sidebar */
+  .app-name-link img{display:none}
+  .sidebar{background:var(--sta-panel)!important;border-right:1px solid var(--sta-line);width:270px}
+  .sidebar-nav>ul>li>a{color:var(--sta-text)!important;border-radius:7px}
+  .sidebar-nav>ul>li>a:hover{background:rgba(206,189,241,.1)!important}
+  .sidebar-nav ul li a.active{background:rgba(206,189,241,.16)!important;color:#fff!important}
+  .sidebar-nav .app-name-link{color:var(--sta-text)!important;font-weight:700;font-size:16px}
+  .sidebar-nav>ul>li>p{color:var(--sta-muted)!important}
+  /* content */
+  .content{padding-left:300px;color:var(--sta-text)}
+  .markdown-section{max-width:860px;margin:0 auto;padding:30px 34px 80px}
+  .markdown-section h1,.markdown-section h2,.markdown-section h3,.markdown-section h4,
+  .markdown-section h1 a,.markdown-section h2 a{color:#fff!important;border-bottom-color:var(--sta-line)!important;opacity:1!important}
+  .markdown-section h1{font-weight:750!important}
+  .markdown-section h1{font-size:30px}
+  .markdown-section a{color:var(--sta-accent)!important}
+  .markdown-section strong{color:#fff!important}
+  .markdown-section{color:var(--sta-text)!important}
+  /* GitHub corner -> STA purple */
+  .github-corner svg{fill:#352361!important;color:#cebdf1!important}
+  .github-corner:hover svg{fill:#cebdf1!important;color:#2b1a4e!important}
+  .markdown-section blockquote{border-left:4px solid var(--sta-accent);background:rgba(53,35,97,.55);color:var(--sta-muted);border-radius:0 8px 8px 0}
+  .markdown-section code{background:#1e1138;color:var(--sta-accent);border-radius:5px}
+  .markdown-section pre{background:#1e1138;border:1px solid var(--sta-line);border-radius:9px}
+  .markdown-section pre code{background:transparent;color:var(--sta-text)}
+  .markdown-section table{border-collapse:collapse;width:100%}
+  .markdown-section th,.markdown-section td{border:1px solid var(--sta-line);padding:9px 12px}
+  .markdown-section th{background:var(--sta-panel);color:#fff}
+  .markdown-section tr:nth-child(even){background:rgba(53,35,97,.35)}
+  .markdown-section hr{border-top:1px solid var(--sta-line)}
+  .markdown-section img{max-width:100%}
+  /* top bar */
+  .docsify-pagination-container .pagination-item{border-color:var(--sta-line)}
+  .docsify-pagination-container .pagination-item:hover{background:var(--sta-panel)}
+  /* search */
+  .search .input-wrap input,.sidebar .search input{background:var(--sta-panel)!important;border:1px solid var(--sta-line)!important;color:var(--sta-text)!important;width:100%!important;border-radius:8px}
+  .search .input-wrap input::placeholder{color:var(--sta-muted)!important}
+  h1.app-name{color:var(--sta-text)!important}
+  .search-panel{background:var(--sta-panel)!important;border:1px solid var(--sta-line)!important;color:var(--sta-text)!important}
+  .search-results a{color:var(--sta-text)!important}
+  .search-results a:hover{background:rgba(206,189,241,.12)!important}
+  /* mobile */
+  @media(max-width:768px){
+    .sidebar{width:82%}
+    .content{padding-left:0}
+    .markdown-section{padding:22px 18px 60px}
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.$docsify = {
+  name: 'Ha 文档',
+  repo: 'https://github.com/xigiy/ha',
+  loadSidebar: true,
+  subMaxLevel: 2,
+  auto2top: true,
+  search: { depth: 3, noData: '没有找到结果', placeholder: '搜索文档…' },
+  footer: {
+    left: 'MIT © 2026 Starfield Technology Together (STA) · 含 xigiy 贡献',
+    right: '<a href="../">返回主页</a>'
+  },
+  coverpage: false
+}
+</script>
+<script src="_media/docsify.min.js"></script>
+<script src="_media/search.min.js"></script>
+<script src="_media/zoom-image.min.js"></script>
+</body>
+</html>
