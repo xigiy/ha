@@ -4,6 +4,29 @@
 
 一个跑在浏览器里的 AI 编程 Agent。名字有多重含义：Harness Anywhere、Harness Agent、High Abilities。
 
+## 项目背景
+
+Ha 原本是 WebVM 项目的 Harness 部分。后来独立成仓库 `xigiy/ha`，核心代码（Agent 循环、工具、编辑器、主题、插件系统）全部重写与扩充。Linux 沙箱能力通过外部服务（CheerpX 引擎 + WebVM 系统镜像）提供，计划进一步插件化剥离。
+
+- 产品主页与文档站：亮色 STA 风格
+- 应用主体：多套主题（含亮色），详见 [主题与外观](./concepts/themes.md)
+- 文档：VitePress，源码在 `docs/`
+
+## 架构概览
+
+```text
+浏览器
+├── 产品主页 (index.html)
+├── 文档站 (docs/ → VitePress 构建)
+└── 应用 (harness/)
+    ├── Agent 循环 (agent.js)
+    ├── Provider 抽象 (provider.js / models.js / fallback.js)
+    ├── 工具系统 (fs / web / wasm / sandbox / subagent ...)
+    ├── 编辑器 (CodeMirror 6 + vscode.js + tscheck.js)
+    ├── 插件系统 (plugins.js)
+    └── 工作区 (OPFS) + Service Worker (跨域隔离)
+```
+
 ## 开源协议
 
 本项目自身代码采用 [MIT License](https://github.com/xigiy/ha/blob/main/LICENSE)：
