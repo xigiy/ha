@@ -39,13 +39,18 @@ https://你的用户名.github.io/ha/
 | 文档站 | `https://<用户名>.github.io/ha/docs/` |
 
 ::: warning 注意 base 路径
-仓库名决定 URL 路径。如果 fork 后改了仓库名（比如改成 `my-ha`），必须同步修改 `docs/.vitepress/config.mts` 里的 `base`：
+仓库名决定 URL 路径。文档站的 `base` 必须与「`/仓库名/docs/`」一致。当前配置是：
 
 ```ts
-base: '/my-ha/'
+// docs/.vitepress/config.mts
+base: '/ha/docs/'
 ```
 
-否则文档的资源路径会 404。产品主页和 harness 应用用相对路径，不受影响。
+- **仓库名保持 `ha`**：不用改，直接能用。
+- **改了仓库名**（比如 `my-ha`）：改成 `base: '/my-ha/docs/'`，否则文档资源路径 404。
+- **绑定自定义域名**（根路径访问）：改成 `base: '/docs/'`。
+
+注意 `base` 要包含 `/docs/` 后缀——文档产物发布在站点的 `/docs/` 目录下，资源路径从这里算起。产品主页和 harness 应用用相对路径，不受影响。
 :::
 
 ## 部署工作流做了什么
@@ -66,6 +71,24 @@ Settings → Pages → Custom domain 填入你的域名，并添加 CNAME 记录
 - 文档内容：改 `docs/` 下的 Markdown，push 后自动部署
 - 应用代码：改 `harness/`，push 后自动部署
 - 依赖升级：改 `package.json`，push 后工作流会重新安装
+
+## 同步上游更新
+
+Fork 后想拉取原仓库的新改动：
+
+```bash
+# 添加上游仓库（只需一次）
+git remote add upstream https://github.com/xigiy/ha.git
+
+# 拉取上游
+git fetch upstream
+
+# 合并到你的 main（会保留你的本地改动，冲突需手动解决）
+git merge upstream/main
+git push origin main
+```
+
+注意：如果你改过 `docs/.vitepress/config.mts` 的 `base` 或主页，合并时可能产生冲突，手动保留你自己的配置即可。
 
 ## 常见问题
 
