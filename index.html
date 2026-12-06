@@ -4,107 +4,130 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ha · Harness Anywhere — 浏览器里的 AI 编程 Agent</title>
-<meta name="description" content="Ha 是一个跑在浏览器里的 AI 编程 Agent。无需安装、无需服务器，打开网页即可用。">
+<meta name="description" content="Ha = Harness Anywhere / Harness Agent / High Abilities。一个跑在浏览器里的 AI 编程 Agent，无需安装、无需服务器。">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  /* STA / voidwaveOS-embed palette */
   :root{
-    --bg:#2b1a4e; --bg-2:#241541; --card:#352361; --card-2:#3b2a66;
-    --grid:rgba(204,187,239,.09); --line:rgba(206,189,241,.28); --line-soft:rgba(206,189,241,.14);
-    --text:#ffffff; --ink:#f7f3ff; --muted:#ccbbef; --muted-2:#a893d6;
-    --accent:#cebdf1; --accent-strong:#e5d9ff;
-    --code-bg:#1e1138; --radius:12px; --maxw:1120px;
+    --bg:#faf8ff; --bg-tint:#f2ecfb; --card:#ffffff; --card-2:#f7f3fc;
+    --line:rgba(109,75,176,.14); --line-2:rgba(109,75,176,.24);
+    --text:#2b1a4e; --muted:#6b5b8c; --muted-2:#9385b0;
+    --brand:#6d4bb0; --brand-2:#9b7fd8; --brand-soft:rgba(109,75,176,.09);
+    --grad:linear-gradient(120deg,#6d4bb0 0%,#9b7fd8 50%,#7aa7e0 100%);
+    --radius:18px; --maxw:1140px;
+    --shadow:0 14px 44px rgba(70,42,130,.09);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font:15px/1.7 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:38px 38px}
-  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 50% -10%,rgba(160,120,230,.16),transparent 60%)}
+  body{margin:0;font:15px/1.75 -apple-system,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:1}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;border-radius:8px;font-weight:600;font-size:14px;transition:transform .15s,background .15s,border-color .15s;border:1px solid var(--line);cursor:pointer}
-  .btn:hover{transform:translateY(-2px)}
-  .btn-primary{background:var(--card);border-color:var(--line);color:var(--text)}
-  .btn-primary:hover{background:var(--card-2)}
-  .btn-solid{background:var(--accent);border-color:var(--accent);color:#2b1a4e}
-  .btn-solid:hover{background:var(--accent-strong)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
 
-  /* header */
-  header{position:sticky;top:0;z-index:20;background:rgba(43,26,78,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px;letter-spacing:.2px}
-  .logo .mark{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--accent-strong);font-weight:800;font-size:14px}
-  nav.links{display:flex;gap:26px;font-size:13.5px;color:var(--muted)}
-  nav.links a:hover{color:var(--text)}
-  @media(max-width:720px){nav.links{display:none}}
+  /* animated aurora background */
+  .aurora{position:fixed;inset:-30% -10%;z-index:0;pointer-events:none;filter:blur(70px);opacity:.55}
+  .aurora span{position:absolute;display:block;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+  .aurora .a1{width:520px;height:520px;top:2%;left:8%;background:radial-gradient(circle,#d8c6f5,transparent 70%)}
+  .aurora .a2{width:460px;height:460px;top:24%;right:6%;background:radial-gradient(circle,#cfe0f7,transparent 70%);animation-delay:-6s}
+  .aurora .a3{width:400px;height:400px;top:60%;left:38%;background:radial-gradient(circle,#e7d9f7,transparent 70%);animation-delay:-11s}
+  @keyframes float{0%{transform:translate(0,0) scale(1)}100%{transform:translate(40px,-30px) scale(1.12)}}
+  /* grid overlay */
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:46px 46px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.5),transparent 70%)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:11px;font-weight:650;font-size:14px;transition:transform .18s,box-shadow .18s,background .18s;border:1px solid transparent;cursor:pointer}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-primary{background:var(--grad);background-size:200% 200%;color:#fff;box-shadow:0 10px 30px rgba(109,75,176,.28);animation:grad 6s ease infinite}
+  .btn-primary:hover{box-shadow:0 14px 38px rgba(109,75,176,.4)}
+  @keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .btn-ghost{background:var(--card);color:var(--text);border-color:var(--line-2);box-shadow:var(--shadow)}
+  .btn-ghost:hover{border-color:var(--brand-2)}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(250,248,255,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:.2px}
+  .logo .mark{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;background:var(--grad);color:#fff;font-weight:800;font-size:15px;box-shadow:0 6px 16px rgba(109,75,176,.28)}
+  nav.links{display:flex;align-items:center;gap:24px;font-size:13.5px;color:var(--muted);font-weight:550}
+  nav.links a:hover{color:var(--brand)}
+  @media(max-width:760px){nav.links a:not(.btn){display:none}}
 
   /* hero */
-  .hero{padding:92px 0 64px}
-  .hero .wrap{text-align:center}
-  .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(53,35,97,.6);font-size:12.5px;color:var(--muted);margin-bottom:26px}
-  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
-  .hero h1{font-size:clamp(40px,7vw,72px);line-height:1.06;margin:0 0 18px;font-weight:800;letter-spacing:-1.6px}
-  .hero h1 .g{color:var(--accent);font-weight:500}
-  .hero p.lead{font-size:clamp(15px,2.3vw,18px);color:var(--muted);max-width:660px;margin:0 auto 30px}
+  .hero{padding:88px 0 40px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border:1px solid var(--line-2);border-radius:999px;background:var(--card);font-size:12.5px;color:var(--muted);margin-bottom:26px;box-shadow:var(--shadow)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:#6d4bb0;box-shadow:0 0 0 4px rgba(109,75,176,.14);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(109,75,176,.14)}50%{box-shadow:0 0 0 8px rgba(109,75,176,.04)}}
+  .hero h1{font-size:clamp(42px,7vw,72px);line-height:1.06;margin:0 0 14px;font-weight:850;letter-spacing:-2px}
+  .hero h1 .g{background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:grad 6s ease infinite}
+  .rotator{display:inline-block;position:relative;height:1.15em;vertical-align:bottom;overflow:hidden}
+  .rotator b{display:block;height:100%;animation:rotate 9s ease-in-out infinite}
+  @keyframes rotate{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-100%)}66%,94%{transform:translateY(-200%)}100%{transform:translateY(0)}}
+  .hero p.lead{font-size:clamp(15px,2.2vw,18px);color:var(--muted);max-width:680px;margin:20px auto 30px}
   .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .hero-note{margin-top:16px;color:var(--muted-2);font-size:12px}
+  .hero-note{margin-top:18px;color:var(--muted-2);font-size:12px}
 
-  /* preview mock */
-  .preview{margin:54px auto 0;max-width:900px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:0 24px 70px rgba(10,4,28,.45)}
-  .preview-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line-soft);color:var(--muted-2);font-size:12px}
-  .preview-bar .dots{display:flex;gap:6px}
-  .preview-bar .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
-  .preview-body{padding:20px;text-align:left}
-  .row{display:flex;gap:12px;margin-bottom:14px}
-  .avatar{width:30px;height:30px;flex:0 0 30px;border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;font-size:11px;color:var(--accent-strong);background:var(--bg-2)}
-  .bubble{border:1px solid var(--line-soft);border-radius:10px;padding:10px 14px;color:var(--ink);font-size:13.5px;max-width:82%}
-  .bubble.ai{background:rgba(53,35,97,.7)}
-  .bubble pre{margin:10px 0 0;background:var(--code-bg);border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);overflow:auto}
-  .typer{color:var(--accent);font-weight:600}
+  /* meanings */
+  .meanings{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:40px auto 0;max-width:900px}
+  .meaning{flex:1;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:18px 20px;text-align:left;box-shadow:var(--shadow);transition:transform .2s,border-color .2s}
+  .meaning:hover{transform:translateY(-5px);border-color:var(--brand-2)}
+  .meaning .k{font:800 15px ui-monospace,Menlo,monospace;color:var(--brand)}
+  .meaning .v{font-size:12px;color:var(--muted);margin-top:5px}
 
-  /* sections */
-  section{padding:66px 0}
-  .sec-head{text-align:center;margin-bottom:38px}
-  .sec-head h2{font-size:clamp(26px,4vw,36px);margin:0 0 8px;letter-spacing:-.6px}
+  /* mock */
+  .preview{margin:56px auto 0;max-width:920px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;box-shadow:0 26px 70px rgba(70,42,130,.14);text-align:left}
+  .preview-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted-2);font-size:12px;background:var(--card-2)}
+  .preview-bar .dots{display:flex;gap:6px}.preview-bar .dots i{width:10px;height:10px;border-radius:50%;background:#ded6ee;display:block}
+  .preview-body{padding:22px}
+  .row{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+  .avatar{width:32px;height:32px;flex:0 0 32px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:var(--grad)}
+  .avatar.me{background:#b9a7d8}
+  .bubble{border:1px solid var(--line);border-radius:12px;padding:11px 15px;color:var(--text);font-size:13.5px;max-width:84%;background:var(--card-2)}
+  .bubble pre{margin:10px 0 0;background:#f4effa;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:12px/1.6 ui-monospace,Menlo,monospace;color:var(--muted);overflow:auto}
+  .done{color:var(--brand);font-weight:650}
+  .cursor::after{content:'▍';animation:blink 1s steps(1) infinite;color:var(--brand)}
+  @keyframes blink{50%{opacity:0}}
+
+  section{padding:70px 0}
+  .sec-head{text-align:center;margin-bottom:40px}
+  .sec-head h2{font-size:clamp(26px,4vw,38px);margin:0 0 10px;letter-spacing:-.8px}
   .sec-head p{color:var(--muted);margin:0;font-size:14px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-  .card{border:1px solid var(--line);border-radius:var(--radius);background:rgba(53,35,97,.55);padding:22px;transition:transform .18s,border-color .18s,background .18s}
-  .card:hover{transform:translateY(-4px);border-color:var(--accent);background:var(--card)}
-  .card .ico{width:38px;height:38px;border:1px solid var(--line);border-radius:9px;display:grid;place-items:center;color:var(--accent);font-size:18px;margin-bottom:14px;background:var(--bg-2)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 22px 54px rgba(70,42,130,.15);border-color:var(--brand-2)}
+  .card .ico{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:19px;background:var(--brand-soft);margin-bottom:15px}
   .card h3{margin:0 0 8px;font-size:16px}
-  .card p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.65}
-  .card .tag{display:inline-block;margin-top:12px;font-size:11px;color:var(--muted-2);border:1px solid var(--line-soft);border-radius:5px;padding:2px 8px}
+  .card p{margin:0;color:var(--muted);font-size:13.5px}
+  .card .tag{display:inline-block;margin-top:14px;font-size:11px;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:3px 9px;font-weight:600}
 
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:s}
-  .step{border-left:1px solid var(--line);padding-left:20px}
-  .step::before{counter-increment:s;content:"0" counter(s);display:block;color:var(--accent);font:700 13px ui-monospace,monospace;margin-bottom:8px}
-  .step h3{margin:0 0 6px;font-size:16px}
-  .step p{margin:0;color:var(--muted);font-size:13.5px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:12px;right:18px;font:800 34px ui-monospace,monospace;color:var(--brand-soft)}
+  .step h3{margin:0 0 8px;font-size:16px;position:relative}
+  .step p{margin:0;color:var(--muted);font-size:13.5px;position:relative}
 
-  /* stats */
-  .stats{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .stat{border:1px solid var(--line);border-radius:10px;background:rgba(53,35,97,.5);padding:16px 24px;text-align:center;min-width:140px}
-  .stat b{display:block;font-size:26px;color:var(--accent-strong);line-height:1.2}
+  .stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 30px;text-align:center;min-width:140px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:30px;background:var(--grad);background-size:200% 200%;-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2;animation:grad 6s ease infinite}
   .stat span{font-size:12px;color:var(--muted)}
 
-  /* footer */
-  footer{border-top:1px solid var(--line-soft);padding:34px 0 44px;color:var(--muted-2);font-size:12.5px}
+  footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted-2);font-size:12.5px;position:relative;z-index:1}
   footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-  footer a{color:var(--muted);border-bottom:1px solid var(--line-soft)}
-  footer a:hover{color:var(--accent)}
+  footer a{color:var(--muted);border-bottom:1px solid var(--line-2)}
+  footer a:hover{color:var(--brand)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-bg"></div>
 
 <header>
   <div class="wrap">
     <a class="logo" href="./"><span class="mark">H</span> Ha <span style="color:var(--muted-2);font-weight:400">· Harness Anywhere</span></a>
     <nav class="links">
-      <a href="#features">能力</a>
-      <a href="./doc/">文档</a>
+      <a href="#abilities">能力</a>
+      <a href="./docs/">文档</a>
       <a href="https://github.com/xigiy/ha" target="_blank" rel="noopener">GitHub</a>
-      <a href="harness/agent.html" class="btn btn-solid" style="padding:8px 16px">启动 Ha</a>
+      <a href="harness/agent.html" class="btn btn-primary" style="padding:9px 18px">启动 Ha</a>
     </nav>
   </div>
 </header>
@@ -113,54 +136,60 @@
   <section class="hero">
     <div class="wrap">
       <div class="badge"><span class="dot"></span> 无需安装 · 无需服务器 · 打开即用</div>
-      <h1>你的 AI 编程助手<br><span class="g">就在浏览器里</span></h1>
+      <h1>你的 AI 编程助手<br><span class="g"><span class="rotator"><b>Harness Anywhere</b><b>Harness Agent</b><b>High Abilities</b></span></span></h1>
       <p class="lead">Ha 是一个跑在网页里的 AI Agent。它能读写文件、联网搜索、跑代码、开 Linux 虚拟机——而你要做的，只是打开一个链接。</p>
       <div class="cta">
-        <a class="btn btn-solid" href="harness/agent.html">立即启动 →</a>
-        <a class="btn btn-primary" href="./doc/">阅读文档</a>
+        <a class="btn btn-primary" href="harness/agent.html">立即启动 →</a>
+        <a class="btn btn-ghost" href="./docs/">阅读文档</a>
       </div>
       <div class="hero-note">没有 API key 也能用：内置免费保底模式，三家网关自动轮换</div>
 
-      <div class="preview">
+      <div class="meanings reveal">
+        <div class="meaning"><div class="k">Harness Anywhere</div><div class="v">把 Agent 框架带到任何地方</div></div>
+        <div class="meaning"><div class="k">Harness Agent</div><div class="v">让模型真正驱动工具干活</div></div>
+        <div class="meaning"><div class="k">High Abilities</div><div class="v">文件 · 联网 · 代码 · 虚拟机</div></div>
+      </div>
+
+      <div class="preview reveal">
         <div class="preview-bar"><span class="dots"><i></i><i></i><i></i></span> Ha · 对话</div>
         <div class="preview-body">
-          <div class="row"><div class="avatar">你</div><div class="bubble">写一个 hello.html，居中显示一句问候</div></div>
-          <div class="row"><div class="avatar">AI</div><div class="bubble">好的，我来创建这个文件。<pre>fs.write("hello.html", "&lt;h1&gt;Hello Ha&lt;/h1&gt;")</pre><span class="typer">✓ 已写入工作区</span></div></div>
+          <div class="row"><div class="avatar me">你</div><div class="bubble">写一个 hello.html，居中显示一句问候</div></div>
+          <div class="row"><div class="avatar">AI</div><div class="bubble">好的，我来创建这个文件。<pre>fs.write("hello.html", "&lt;h1&gt;Hello Ha&lt;/h1&gt;")</pre><span class="done">✓ 已写入工作区</span><span class="cursor"></span></div></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="features">
+  <section id="abilities">
     <div class="wrap">
-      <div class="sec-head"><h2>能力，超出一个网页该有的</h2><p>从文件到虚拟机，从工具到插件，全都在浏览器里完成</p></div>
+      <div class="sec-head reveal"><h2>能力，超出一个网页该有的</h2><p>从文件到虚拟机，从工具到插件，全都在浏览器里完成</p></div>
       <div class="grid">
-        <div class="card"><div class="ico">⌘</div><h3>Agent 运行框架</h3><p>思考—调用工具—观察结果的循环，支持步数上限、中止、上下文压缩与结果验证。</p><span class="tag">ReAct Loop</span></div>
-        <div class="card"><div class="ico">▤</div><h3>持久化工作区</h3><p>每个会话拥有独立文件空间，刷新不丢失，可预览、编辑、下载。</p><span class="tag">OPFS</span></div>
-        <div class="card"><div class="ico">›_</div><h3>完整 Linux 沙箱</h3><p>需要时启动真实的 Debian 系统，运行 shell 命令、编译代码。</p><span class="tag">CheerpX</span></div>
-        <div class="card"><div class="ico">⚡</div><h3>轻量运行器</h3><p>SQLite、Lua、Python、JS 即开即用，无需启动虚拟机。</p><span class="tag">WASM</span></div>
-        <div class="card"><div class="ico">✦</div><h3>保底模式</h3><p>没有 key 也能用。三家免费网关自动轮换，一家限流就切下一家。</p><span class="tag">No Key</span></div>
-        <div class="card"><div class="ico">◈</div><h3>插件系统</h3><p>插件可为 Agent 注册工具、参与事件总线，还能从能力市场一键安装。</p><span class="tag">v2</span></div>
-        <div class="card"><div class="ico">✎</div><h3>专业编辑器</h3><p>CodeMirror 6、类型检查、VSCode 主题与命令面板，手机电脑都顺手。</p><span class="tag">VSCode-like</span></div>
-        <div class="card"><div class="ico">◐</div><h3>个性化主题</h3><p>四套内置主题、自定义配色、分享码，还能导入 VSCode 主题。</p><span class="tag">Themes</span></div>
+        <div class="card reveal"><div class="ico">⚙️</div><h3>Agent 运行框架</h3><p>思考—调用工具—观察结果的循环，支持中止、上下文压缩与结果验证。</p><span class="tag">ReAct Loop</span></div>
+        <div class="card reveal"><div class="ico">📁</div><h3>持久化工作区</h3><p>每个会话拥有独立文件空间，刷新不丢失，可预览、编辑、下载。</p><span class="tag">OPFS</span></div>
+        <div class="card reveal"><div class="ico">🐧</div><h3>完整 Linux 沙箱</h3><p>需要时启动真实 Debian 系统，运行 shell 命令、编译代码。</p><span class="tag">CheerpX</span></div>
+        <div class="card reveal"><div class="ico">⚡</div><h3>轻量运行器</h3><p>SQLite、Lua、Python、JS 即开即用，无需启动虚拟机。</p><span class="tag">WASM</span></div>
+        <div class="card reveal"><div class="ico">✨</div><h3>保底模式</h3><p>没有 key 也能用。三家免费网关自动轮换，一家限流就切下一家。</p><span class="tag">No Key</span></div>
+        <div class="card reveal"><div class="ico">🧩</div><h3>插件系统</h3><p>插件可为 Agent 注册工具、参与事件总线，从能力市场一键安装。</p><span class="tag">v2</span></div>
+        <div class="card reveal"><div class="ico">✏️</div><h3>专业编辑器</h3><p>CodeMirror 6、类型检查、VSCode 主题与命令面板，手机电脑都顺手。</p><span class="tag">VSCode-like</span></div>
+        <div class="card reveal"><div class="ico">🎨</div><h3>个性化主题</h3><p>四套内置主题、自定义配色、分享码，还能导入 VSCode 主题。</p><span class="tag">Themes</span></div>
       </div>
     </div>
   </section>
 
-  <section id="start">
+  <section>
     <div class="wrap">
-      <div class="sec-head"><h2>三步开始</h2><p>不需要任何配置，30 秒就能跑通第一个任务</p></div>
+      <div class="sec-head reveal"><h2>三步开始</h2><p>不需要任何配置，30 秒跑通第一个任务</p></div>
       <div class="steps">
-        <div class="step"><h3>打开应用</h3><p>点击「启动 Ha」，首次进入会看到保底模式说明。</p></div>
-        <div class="step"><h3>描述任务</h3><p>用自然语言说出你想做什么，比如"写一个待办清单页面"。</p></div>
-        <div class="step"><h3>查看成果</h3><p>Agent 自动完成并在工作区留下文件，可预览或直接下载。</p></div>
+        <div class="step reveal"><h3>打开应用</h3><p>点击「启动 Ha」，首次进入会看到保底模式说明。</p></div>
+        <div class="step reveal"><h3>描述任务</h3><p>用自然语言说出想法，比如"写一个待办清单页面"。</p></div>
+        <div class="step reveal"><h3>查看成果</h3><p>Agent 自动完成并在工作区留下文件，可预览或下载。</p></div>
       </div>
     </div>
   </section>
 
-  <section id="about">
+  <section>
     <div class="wrap">
-      <div class="stats">
+      <div class="stats reveal">
         <div class="stat"><b>30+</b><span>内置工具</span></div>
         <div class="stat"><b>3</b><span>免费网关轮换</span></div>
         <div class="stat"><b>4</b><span>内置主题</span></div>
@@ -173,13 +202,25 @@
 <footer>
   <div class="wrap">
     <div>Ha · Harness Anywhere — MIT © 2026 Starfield Technology Together (STA)，含 xigiy 贡献</div>
-    <div>
-      <a href="./doc/">文档</a> ·
-      <a href="https://github.com/xigiy/ha" target="_blank" rel="noopener">源码</a> ·
-      <a href="harness/agent.html">启动</a>
-    </div>
+    <div><a href="./docs/">文档</a> · <a href="https://github.com/xigiy/ha" target="_blank" rel="noopener">源码</a> · <a href="harness/agent.html">启动</a></div>
   </div>
 </footer>
 
+<script>
+  // 滚动进入视口时淡入
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.delay || '0') + 'ms';
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.dataset.delay = (i % 4) * 70;
+    io.observe(el);
+  });
+</script>
 </body>
 </html>

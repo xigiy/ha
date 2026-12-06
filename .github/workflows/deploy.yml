@@ -15,24 +15,54 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build docs (VitePress)
+        run: pnpm docs:build
+
+      # Stage everything into _site:
+      #  - root index.html (product page) + harness/ + serviceWorker.js, as-is
+      #  - built VitePress docs -> _site/docs/
+      - name: Stage site
+        run: |
+          mkdir -p _site
+          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' \
+            --exclude='node_modules' --exclude='docs' --exclude='package.json' \
+            --exclude='pnpm-lock.yaml' ./ _site/
+          mkdir -p _site/docs
+          cp -r docs/.vitepress/dist/* _site/docs/
+          touch _site/.nojekyll
+          echo "--- staged tree ---"
+          find _site -maxdepth 2 -type d | sort
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      # Stage files into _site, excluding .git / workflow sources.
-      # Everything else in the repo root is published as-is, so the root
-      # index.html (kept for the owner's own use) will be included too.
-      - name: Stage site
-        run: |
-          mkdir -p _site
-          rsync -a --exclude='.git' --exclude='.github' --exclude='_site' ./ _site/
-          touch _site/.nojekyll
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

@@ -1,0 +1,52 @@
+/* Ha docs — light theme with soft violet accents */
+:root {
+  --vp-c-brand-1: #6d4bb0;
+  --vp-c-brand-2: #7d5cc4;
+  --vp-c-brand-3: #8f70d6;
+  --vp-c-brand-soft: rgba(109, 75, 176, .14);
+
+  --vp-c-bg: #faf8ff;
+  --vp-c-bg-alt: #f3effb;
+  --vp-c-bg-elv: #ffffff;
+  --vp-c-bg-soft: #f6f2fb;
+
+  --vp-c-text-1: #2b1a4e;
+  --vp-c-text-2: #574a73;
+  --vp-c-text-3: #8a7ca8;
+
+  --vp-c-border: #e5dcf2;
+  --vp-c-divider: #eae3f4;
+
+  --vp-button-brand-bg: var(--vp-c-brand-1);
+  --vp-button-brand-hover-bg: var(--vp-c-brand-2);
+
+  --vp-home-hero-name-color: var(--vp-c-brand-1);
+  --vp-home-hero-name-background: linear-gradient(120deg, #6d4bb0, #9b7fd8);
+
+  --vp-code-block-bg: #f6f2fb;
+  --vp-code-bg: #f0eaf8;
+
+  --vp-font-family-base: -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.dark {
+  --vp-c-brand-1: #b9a0e8;
+  --vp-c-brand-2: #a88fe0;
+  --vp-c-brand-3: #977bd6;
+}
+
+/* 顶部渐变细线 */
+.vp-site-title { font-weight: 700; }
+.VPHeader::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, #6d4bb0, #b9a0e8, #8ab4f8);
+  z-index: 2;
+}
+
+/* 内容区卡片阴影 */
+.vp-doc table { display: table; width: 100%; }
+.vp-doc blockquote {
+  border-left-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+}
