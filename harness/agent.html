@@ -630,7 +630,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
       <button id="btn-import">导入会话</button>
       <input id="import-file" type="file" accept=".json,application/json" style="display:none">
     </div>
-    <div class="side-foot" id="side-foot">工作区与设置均保存在本地</div>
+    <div class="side-foot" id="side-foot">Ha · MIT © 2026 STA · 工作区与设置均保存在本地</div>
   </aside>
 
   <main>
@@ -836,6 +836,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <button class="tab" data-panel="plugins">插件</button>
     <button class="tab" data-panel="usage">用量</button>
     <button class="tab" data-panel="look">外观</button>
+    <button class="tab" data-panel="about">关于</button>
   </div>
 
   <div class="panel active" data-panel="model">
@@ -1016,6 +1017,17 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <div class="btn-row"><button id="u-compress">立即压缩上下文</button></div>
     <div class="muted">达到约 78% 会自动压缩，保留最近轮次；压缩后可在对话里点「撤销压缩」恢复。</div>
     <pre id="u-detail" class="mini-pre">暂无记录。</pre>
+  </div>
+
+  <div class="panel" data-panel="about">
+    <h3>关于 Ha</h3>
+    <div class="muted"><b>Ha · Harness Anywhere</b> — 浏览器里的 AI 编程 Agent。</div>
+    <h3>开源协议</h3>
+    <div class="muted">本项目代码采用 MIT License © 2026 Starfield Technology Together (STA)，含 xigiy 的贡献。</div>
+    <h3>引用的开源软件</h3>
+    <div class="muted">CodeMirror 6 (MIT)、Pyodide (MPL-2.0)、SQL.js (MIT)、Fengari (MIT)、TypeScript (Apache-2.0) 等保留各自协议。完整清单见仓库 NOTICE.md。</div>
+    <h3>免责声明</h3>
+    <div class="muted">软件按“现状”提供，无担保。第三方免费网关可能限流或停止，执行的代码与网络请求由用户自行判断。详情见仓库 NOTICE.md。</div>
   </div>
 
   <div class="panel" data-panel="look">

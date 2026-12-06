@@ -13,12 +13,7 @@ Ha 是一个 **Agent Harness**（智能体运行框架）的前端实现。它�
 
 名字取自 **Harness Anywhere**——希望这套框架在任何地方都能用。
 
-它由两部分组成，现已分离为两个仓库：
-
-| 仓库 | 作用 |
-|---|---|
-| **`xigiy/ha`**（本仓库） | Ha 主体：Agent 循环、工具、编辑器、主题、插件系统 |
-| `xigiy/webvm` | 上游 WebVM 项目，提供 CheerpX 虚拟机引擎和系统镜像（外部服务，本仓库不依赖其代码） |
+Ha 主体在本仓库。Linux 沙箱能力（CheerpX 引擎与系统镜像）通过外部服务提供，后续会进一步插件化剥离。
 
 本仓库的入口页是 `harness/agent.html`。仓库根目录 `index.html` 保留给仓库所有者自行使用。
 
@@ -178,6 +173,16 @@ ha/
 
 ---
 
+## 协议与声明
+
+- **本项目代码**：[MIT License](./LICENSE) © 2026 Starfield Technology Together (STA)，含 xigiy 的贡献。
+- **引用的开源软件**：CodeMirror、Pyodide、SQL.js、Fengari、TypeScript 等保留各自协议，清单见 [NOTICE.md](./NOTICE.md)。
+- **免责声明**：软件按"现状"提供，无担保。完整免责声明见 [NOTICE.md](./NOTICE.md)，应用内"设置 → 关于"也可查看。
+
+使用本软件即表示你已阅读并理解以上声明。
+
+---
+
 ## 常见问题
 
 **Q：为什么虚拟机启动很慢？**
@@ -203,4 +208,4 @@ A：界面和大部分工具由 `offline-sw.js` 缓存，可离线打开。联�
 - 免费网关提供方：OVHcloud AI Endpoints、Pollinations、AI Tools
 - CodeMirror、Pyodide、SQL.js、Fengari 等开源项目
 
-本仓库为 `xigiy/webvm` 的 Harness 部分独立而来，保留原有开源许可，详见上游项目 `LICENSE.txt`。
+本仓库自身代码采用 MIT 协议，详见 [LICENSE](./LICENSE)。引用的第三方开源软件清单与免责声明详见 [NOTICE.md](./NOTICE.md)。
