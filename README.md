@@ -3,7 +3,11 @@
 > 一个跑在浏览器里的 AI 编程 Agent。不需要安装、不需要服务器，打开网页就能用。
 > 可以给它配自己的 API key，也可以用内置的免费"保底模式"直接开始。
 
-**在线地址：** https://xigiy.github.io/ha/harness/agent.html
+| 入口 | 地址 |
+|---|---|
+| 🏠 产品主页 | https://xigiy.github.io/ha/ |
+| 🚀 Ha 应用 | https://xigiy.github.io/ha/harness/agent.html |
+| 📖 使用文档 | https://xigiy.github.io/ha/docs/ |
 
 ---
 
@@ -11,11 +15,11 @@
 
 Ha 是一个 **Agent Harness**（智能体运行框架）的前端实现。它把大模型接到一整套工具上，让模型能在浏览器里读写文件、联网搜索、跑代码、开 Linux 虚拟机，并且能保存工作成果。
 
-名字取自 **Harness Anywhere**——希望这套框架在任何地方都能用。
+名字有 **三重含义**：Harness Anywhere（把框架带到任何地方）、Harness Agent、High Abilities（高能力）。
 
 Ha 主体在本仓库。Linux 沙箱能力（CheerpX 引擎与系统镜像）通过外部服务提供，后续会进一步插件化剥离。
 
-本仓库的入口页是 `harness/agent.html`。仓库根目录 `index.html` 保留给仓库所有者自行使用。
+仓库根目录 `index.html` 是产品介绍页，应用入口是 `harness/agent.html`，文档站在 `docs/`（VitePress 构建）。
 
 ---
 
@@ -135,15 +139,25 @@ python3 -m http.server 8080
 
 > 注意：Linux 沙箱（CheerpX）需要跨域隔离（COOP/COEP）。仓库根目录的 `serviceWorker.js` 会在支持的环境下自动注入这些响应头。本地 `http://localhost` 属于安全上下文，通常可用。
 
+文档站用 VitePress，需 Node.js 20+ 与 pnpm：
+
+```bash
+pnpm install
+pnpm docs:dev     # 本地文档，打开 http://localhost:5173/ha/docs/
+pnpm docs:build   # 构建，产物在 docs/.vitepress/dist
+```
+
+详见 [本地部署文档](https://xigiy.github.io/ha/docs/deploy/local)。
+
 ---
 
 ## 部署
 
-仓库自带 GitHub Actions 工作流 `.github/workflows/deploy.yml`，推送到 `main` 分支会**自动部署**到 GitHub Pages，也可以手动触发（workflow_dispatch）。
+仓库自带 GitHub Actions 工作流 `.github/workflows/deploy.yml`，推送到 `main` 分支会**自动部署**到 GitHub Pages，也可手动触发（workflow_dispatch）。
 
-工作流把仓库根目录发布为静态站点（排除 `.git` 和 `.github`），并生成 `.nojekyll`。因此根目录 `index.html` 一旦放入也会被一起发布。
+工作流流程：安装 pnpm → 构建 VitePress 文档 → 把「主页 + harness + 构建后的 docs/」合并到 `_site/` → 发布到 Pages。
 
-Pages 设置：`build_type = workflow`，地址 `https://xigiy.github.io/ha/`。
+Pages 设置：`build_type = workflow`，地址 `https://xigiy.github.io/ha/`。Fork 部署教程见 [文档](https://xigiy.github.io/ha/docs/deploy/fork)（含 base 路径、自定义域名、同步上游）。
 
 ---
 
@@ -151,7 +165,9 @@ Pages 设置：`build_type = workflow`，地址 `https://xigiy.github.io/ha/`。
 
 ```
 ha/
-├── harness/                 # Ha 主体（入口 agent.html）
+├── index.html               # 产品主页（亮色 STA 风格）
+├── favicon.svg
+├── harness/                 # Ha 应用主体（入口 agent.html）
 │   ├── agent.html           # 主界面
 │   ├── agent.js             # Harness 循环 + 工具定义 + 工作区（OPFS）
 │   ├── provider.js          # Provider 抽象（OpenAI 兼容）
@@ -166,7 +182,13 @@ ha/
 │   ├── libs.js              # CDN 库懒加载器
 │   ├── offline-sw.js        # 离线缓存 Service Worker
 │   └── vendor/              # CodeMirror、Pyodide、SQL.js、Fengari 等
+├── docs/                    # VitePress 文档站
+│   ├── .vitepress/          # 配置与亮色主题
+│   ├── public/favicon.svg
+│   └── **/*.md              # 文档内容（20 页）
 ├── serviceWorker.js         # 注入 COOP/COEP，实现跨域隔离（VM 必需）
+├── package.json             # docs:dev / docs:build 脚本
+├── LICENSE / NOTICE.md
 ├── scrollbar.css
 └── .github/workflows/deploy.yml
 ```
