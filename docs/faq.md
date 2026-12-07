@@ -72,6 +72,12 @@
 ### 怎么让 Agent 自动验收结果？
 `设置 → 工具` 开启「模型说完成后自动验证」并填预期文件名。详见 [Agent 运行循环](./concepts/agent-loop.md)。
 
+### Agent 能在浏览器里跑 npm / Node 代码吗？
+能。Node 运行器（WebContainer）提供浏览器内的 Node.js 环境，可执行 `node` / `npm` / `npx` 命令、安装 npm 包、跑 CLI 工具。详见 [Node 运行器](./concepts/node-runtime.md)。注意首次启动需下载运行时，且需要跨域隔离（Ha 已配置）。
+
+### Node 运行器和 Linux 沙箱有什么区别？
+Node 运行器是轻量 Node.js 环境（适合 JS/TS、npm、前端工具链），Linux 沙箱是完整 Debian/Alpine（适合 shell 脚本、系统级操作）。两者文件系统独立。
+
 ### 什么是 Skill？怎么触发？
 Skill 是一段专门提示词。输入 `/web-builder`、`/code-review` 等触发。内置 5 个，详见 [设置全解](./guide/settings.md)。
 

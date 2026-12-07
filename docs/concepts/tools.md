@@ -10,7 +10,10 @@ Ha 内置 30+ 工具，按"包"分组，可在 `设置 → 工具` 中开关。
 | 联网检索 | `web.search`、`web.fetch` | 搜索与抓取 |
 | 轻量运行器 | `wasm.sqlite/lua/python`、`js.exec` | 无 VM 的代码执行 |
 | Linux 沙箱 | `sandbox.hydrate/exec/list` | 完整虚拟机 |
+| Node 运行器 | `node.exec/write/read` | 浏览器内 Node.js（WebContainer） |
 | 集成与编排 | `subagent.run`、`browser.inspect`、`plugin.package` | 子代理、页面检查、插件打包 |
+
+Node 运行器详见 [单独章节](./node-runtime.md)。
 
 工具包可以整体开关；下方工具列表可单独开关。
 

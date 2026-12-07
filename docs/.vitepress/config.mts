@@ -43,6 +43,7 @@ export default defineConfig({
         { text: '工具系统', link: '/concepts/tools' },
         { text: '模型与保底模式', link: '/concepts/models' },
         { text: '插件系统', link: '/concepts/plugins' },
+        { text: 'Node 运行器', link: '/concepts/node-runtime' },
         { text: '主题与外观', link: '/concepts/themes' }
       ],
       '/deploy/': [

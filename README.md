@@ -44,6 +44,7 @@ Ha 主体在本仓库。Linux 沙箱能力（CheerpX 引擎与系统镜像）通
 | 联网检索 | `web.search`、`web.fetch` | 联网查资料 |
 | 轻量运行器 | `wasm.sqlite`、`wasm.lua`、`wasm.python`、`js.exec` | 无需启动虚拟机的快速执行；`js.exec` 在 Web Worker 里跑 JS，可用 `fetch` |
 | Linux 沙箱 | `sandbox.hydrate/exec/list` | 完整的 Debian / Alpine 虚拟机，可跑真实 shell 命令 |
+| Node 运行器 | `node.exec/write/read` | 浏览器内 Node.js（WebContainer），可跑 npm / CLI 工具 |
 | 集成与编排 | `subagent.run`、`browser.inspect`、`plugin.package` | 子代理、页面结构检查、插件打包 |
 
 还支持 **MCP 工具**、**自定义工具**（运行时热加载）和 **插件贡献的工具**。
@@ -175,6 +176,7 @@ ha/
 │   ├── models.js            # 模型 / 保底模式状态管理
 │   ├── plugins.js           # 插件系统 v2 + 能力市场
 │   ├── vm-main.js           # Linux 沙箱主线程封装（CheerpX）
+│   ├── node-runtime.js      # Node 运行器（WebContainer，懒加载）
 │   ├── config.js            # 虚拟机引擎 / 镜像端点
 │   ├── editor.js / vscode.js / tscheck.js
 │   ├── web.js / wasm.js / js-exec.js / js-worker.js

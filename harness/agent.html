@@ -1182,12 +1182,14 @@ import { libs } from './libs.js?v=1';
 import { typecheckTool, typecheckSource } from './tscheck.js?v=1';
 import { jsTools } from './js-exec.js?v=1';
 import { parseVscodeTheme, applyVscodeTheme } from './vscode.js?v=1';
+import { nodeTools, nodeStatus } from './node-runtime.js?v=1';
 const modelsIsFallback = () => models.isFallbackActive();
 
 Object.assign(tools, webTools);
 Object.assign(tools, wasmTools);
 Object.assign(tools, jsTools);
 Object.assign(tools, browserpodTools);
+Object.assign(tools, nodeTools);
 // inject workspace into browser tools so they can read HTML files
 for (const [k, def] of Object.entries(browserTools)) {
   const origRun = def.run;
@@ -1366,12 +1368,13 @@ const TOOL_PACKS = [
   { id: 'web', name: '联网检索', tools: ['web.search', 'web.fetch'] },
   { id: 'wasm', name: '轻量运行器', tools: ['wasm.sqlite', 'wasm.lua', 'wasm.python', 'js.exec'] },
   { id: 'sandbox', name: 'Linux 沙箱', tools: ['sandbox.hydrate', 'sandbox.exec', 'sandbox.list'] },
+  { id: 'node', name: 'Node 运行器', tools: ['node.exec', 'node.write', 'node.read'] },
   { id: 'context', name: '向量检索', tools: ['context.index', 'context.search', 'context.read', 'context.grep'] },
   { id: 'pod', name: 'BrowserPod', tools: ['pod.exec', 'pod.write', 'pod.read', 'pod.install'] },
   { id: 'integration', name: '集成与编排', tools: ['subagent.run', 'plugin.package', 'browser.inspect'] }
 ];
 function packsEnabled() {
-  return { core: true, web: true, wasm: true, sandbox: true, context: true, pod: false, integration: true, ...(settings.packs || {}) };
+  return { core: true, web: true, wasm: true, sandbox: true, node: true, context: true, pod: false, integration: true, ...(settings.packs || {}) };
 }
 function applyToolPacks() {
   const on = packsEnabled();

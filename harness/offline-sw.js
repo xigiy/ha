@@ -9,7 +9,7 @@ const ASSETS = [
   './config.js', './diag.js', './agent.js', './provider.js', './models.js', './fallback.js',
   './custom-tools.js', './web.js', './mcp.js', './skills.js', './wasm.js',
   './plugins.js', './zip.js', './editor.js', './context-index.js',
-  './browserpod.js', './browser-tools.js', './js-exec.js', './js-worker.js', './vscode.js', './libs.js', './tscheck.js', './offline-sw.js',
+  './browserpod.js', './browser-tools.js', './js-exec.js', './js-worker.js', './vscode.js', './libs.js', './tscheck.js', './node-runtime.js', './offline-sw.js',
   './vm-worker.js', './vm-main.js',
   './xterm/xterm.css', './xterm/xterm.js',
   './vendor/cm6.js', './vendor/fengari/fengari-web.js',
