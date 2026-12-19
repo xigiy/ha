@@ -830,6 +830,7 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <button class="tab" data-panel="prompt">提示</button>
     <button class="tab" data-panel="partner">伙伴</button>
     <button class="tab" data-panel="env">环境</button>
+    <button class="tab" data-panel="deploy">部署</button>
     <button class="tab" data-panel="tools">工具</button>
     <button class="tab" data-panel="custom">工具函数</button>
     <button class="tab" data-panel="ext">扩展</button>
@@ -920,6 +921,21 @@ if ('serviceWorker' in navigator && window.isSecureContext) {
     <label>SearXNG 实例地址</label>
     <input id="m-web-instance" placeholder="https://search.example.com">
     <div class="muted">免 Key：Jina、Tavily 免 Key（约 30 次/小时）、DuckDuckGo。搜索工具还支持 wiki / hn / github / stackoverflow / all。SearXNG 需实例开启 JSON 与 CORS。</div>
+  </div>
+
+  <div class="panel" data-panel="deploy">
+    <h3>GitHub 与部署</h3>
+    <div class="muted">让 Agent 能拉取仓库文件、提交改动、触发部署工作流。使用 GitHub REST API，Token 仅保存在本地浏览器，不硬编码、不经第三方代理。</div>
+    <label>Personal Access Token</label>
+    <input id="m-gh-token" type="password" placeholder="ghp_... 需要 repo 与 workflow 权限">
+    <label>默认仓库</label>
+    <input id="m-gh-repo" placeholder="xigiy/ha">
+    <label>默认分支</label>
+    <input id="m-gh-branch" placeholder="main">
+    <label>提交作者</label>
+    <input id="m-gh-author" placeholder="Ha Agent">
+    <div class="muted" style="margin-top:6px">Token 权限：<b>repo</b>（读写文件）+ <b>workflow</b>（触发部署）。 Fine-grained token 需给 Contents 读写与 Actions 写权限。</div>
+    <div class="muted" style="margin-top:6px">可用工具：<code>github.pull</code> 拉文件、<code>github.commit</code> 一次提交多文件、<code>github.deploy</code> 触发部署、<code>github.status</code> 查仓库状态。</div>
   </div>
 
   <div class="panel" data-panel="tools">
@@ -1183,6 +1199,7 @@ import { typecheckTool, typecheckSource } from './tscheck.js?v=1';
 import { jsTools } from './js-exec.js?v=1';
 import { parseVscodeTheme, applyVscodeTheme } from './vscode.js?v=1';
 import { nodeTools, nodeStatus } from './node-runtime.js?v=1';
+import { githubTools, configureGithub, injectWorkspace } from './github-tools.js?v=1';
 const modelsIsFallback = () => models.isFallbackActive();
 
 Object.assign(tools, webTools);
@@ -1190,6 +1207,8 @@ Object.assign(tools, wasmTools);
 Object.assign(tools, jsTools);
 Object.assign(tools, browserpodTools);
 Object.assign(tools, nodeTools);
+injectWorkspace(workspace);
+Object.assign(tools, githubTools);
 // inject workspace into browser tools so they can read HTML files
 for (const [k, def] of Object.entries(browserTools)) {
   const origRun = def.run;
@@ -1371,6 +1390,7 @@ const TOOL_PACKS = [
   { id: 'node', name: 'Node 运行器', tools: ['node.exec', 'node.write', 'node.read'] },
   { id: 'context', name: '向量检索', tools: ['context.index', 'context.search', 'context.read', 'context.grep'] },
   { id: 'pod', name: 'BrowserPod', tools: ['pod.exec', 'pod.write', 'pod.read', 'pod.install'] },
+  { id: 'github', name: 'GitHub 与部署', tools: ['github.pull', 'github.commit', 'github.deploy', 'github.status'] },
   { id: 'integration', name: '集成与编排', tools: ['subagent.run', 'plugin.package', 'browser.inspect'] }
 ];
 function packsEnabled() {
@@ -1517,6 +1537,11 @@ const restoreSettings = () => {
   $('m-web-provider').value = settings.webProvider || 'jina';
   $('m-web-key').value = settings.webKey || '';
   if ($('m-web-instance')) $('m-web-instance').value = settings.webInstance || '';
+  if ($('m-gh-token')) $('m-gh-token').value = settings.ghToken || '';
+  if ($('m-gh-repo')) $('m-gh-repo').value = settings.ghRepo || 'xigiy/ha';
+  if ($('m-gh-branch')) $('m-gh-branch').value = settings.ghBranch || 'main';
+  if ($('m-gh-author')) $('m-gh-author').value = settings.ghAuthor || 'Ha Agent';
+  configureGithub({ token: settings.ghToken || '', repo: settings.ghRepo || 'xigiy/ha', branch: settings.ghBranch || 'main', authorName: settings.ghAuthor || 'Ha Agent' });
   $('m-image').value = getImage();
   $('m-sound').checked = settings.sound !== false;
   if ($('m-auto-memory')) $('m-auto-memory').checked = settings.autoMemory !== false;
@@ -1543,6 +1568,10 @@ const saveSettings = () => {
     currency: $('m-currency').value || '¥',
     webProvider: $('m-web-provider').value, webKey: $('m-web-key').value,
     webInstance: $('m-web-instance') ? $('m-web-instance').value.trim() : '',
+    ghToken: $('m-gh-token') ? $('m-gh-token').value.trim() : '',
+    ghRepo: $('m-gh-repo') ? $('m-gh-repo').value.trim() : 'xigiy/ha',
+    ghBranch: $('m-gh-branch') ? $('m-gh-branch').value.trim() : 'main',
+    ghAuthor: $('m-gh-author') ? $('m-gh-author').value.trim() : 'Ha Agent',
     sound: $('m-sound').checked, crossWs: $('m-cross').checked,
     autoMemory: $('m-auto-memory') ? $('m-auto-memory').checked : true,
     priceIn: Number($('m-price-in').value) || 0, priceOut: Number($('m-price-out').value) || 0
@@ -1551,8 +1580,9 @@ const saveSettings = () => {
   webConfig.provider = settings.webProvider;
   webConfig.key = settings.webKey;
   webConfig.instance = settings.webInstance || '';
+  configureGithub({ token: settings.ghToken || '', repo: settings.ghRepo || 'xigiy/ha', branch: settings.ghBranch || 'main', authorName: settings.ghAuthor || 'Ha Agent' });
 };
-for (const id of ['m-base', 'm-key', 'm-model', 'm-web-provider', 'm-web-key', 'm-web-instance', 'm-price-in', 'm-price-out', 'm-prompt', 'm-partner-prompt', 'm-balance', 'm-currency', 'm-verify-file', 'm-allow', 'm-deny']) {
+for (const id of ['m-base', 'm-key', 'm-model', 'm-web-provider', 'm-web-key', 'm-web-instance', 'm-price-in', 'm-price-out', 'm-prompt', 'm-partner-prompt', 'm-balance', 'm-currency', 'm-verify-file', 'm-allow', 'm-deny', 'm-gh-token', 'm-gh-repo', 'm-gh-branch', 'm-gh-author']) {
   $(id).addEventListener('input', saveSettings);
   $(id).addEventListener('change', saveSettings);
 }

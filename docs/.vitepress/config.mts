@@ -44,6 +44,7 @@ export default defineConfig({
         { text: '模型与保底模式', link: '/concepts/models' },
         { text: '插件系统', link: '/concepts/plugins' },
         { text: 'Node 运行器', link: '/concepts/node-runtime' },
+        { text: 'GitHub 与部署', link: '/concepts/github-tools' },
         { text: '主题与外观', link: '/concepts/themes' }
       ],
       '/deploy/': [

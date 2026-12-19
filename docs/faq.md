@@ -75,6 +75,9 @@
 ### Agent 能在浏览器里跑 npm / Node 代码吗？
 能。Node 运行器（WebContainer）提供浏览器内的 Node.js 环境，可执行 `node` / `npm` / `npx` 命令、安装 npm 包、跑 CLI 工具。详见 [Node 运行器](./concepts/node-runtime.md)。注意首次启动需下载运行时，且需要跨域隔离（Ha 已配置）。
 
+### Agent 能帮我提交代码和部署吗？
+能。GitHub 工具让 Agent 拉取仓库文件、把工作区改动一次提交、触发部署工作流。在 `设置 → 部署` 填 token 和仓库即可。详见 [GitHub 与部署](./concepts/github-tools.md)。
+
 ### Node 运行器和 Linux 沙箱有什么区别？
 Node 运行器是轻量 Node.js 环境（适合 JS/TS、npm、前端工具链），Linux 沙箱是完整 Debian/Alpine（适合 shell 脚本、系统级操作）。两者文件系统独立。
 
